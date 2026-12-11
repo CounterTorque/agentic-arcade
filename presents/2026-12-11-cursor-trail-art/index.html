@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cursor trail art — Santa's Forge</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: linear-gradient(155deg,#0b1c3e,#142f5e 60%,#1c3f73); color: #f4f9ff; min-height: 100vh; padding: 18px; display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 580px; border-radius: 22px; padding: 20px; background: rgba(240,248,255,0.1); border: 1px solid rgba(255,255,255,0.22); }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: rgba(244,196,94,0.22); color: #ffd980; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  h1 { margin: 8px 0 4px; font-size: 22px; }
+  .sub { margin: 0 0 14px; font-size: 13px; color: rgba(235,245,255,0.84); }
+  form { display: flex; gap: 8px; margin-bottom: 12px; }
+  input { flex: 1; border-radius: 999px; border: 1px solid rgba(255,255,255,0.24); background: rgba(7,19,44,0.5); color: #fff; padding: 9px 14px; font-size: 13.5px; }
+  button { cursor: pointer; border: 0; background: linear-gradient(180deg,#ffe49e,#e7b858); color: #1a1307; padding: 9px 15px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; }
+  li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 12px; background: rgba(7,19,44,0.42); border: 1px solid rgba(255,255,255,0.12); font-size: 13.5px; }
+  li.done span { text-decoration: line-through; opacity: 0.6; }
+  .del { background: transparent; color: #fca5a5; padding: 4px 8px; font-size: 12px; }
+  .meta { margin-top: 12px; font-size: 11.5px; color: rgba(219,234,254,0.72); }
+</style>
+</head>
+<body>
+<main class="app">
+  <span class="pill">Creative and music</span>
+  <h1>Cursor trail art</h1>
+  <p class="sub">Fun cursor trails to add to your site</p>
+  <form id="f"><input id="in" placeholder="Add an item to try..." /><button type="submit">Add</button></form>
+  <ul id="list"></ul>
+  <div class="meta">Workbench: CounterTorque/agentic-arcade · Built overnight from your love of cozy games &amp; puzzles and a creative skill.</div>
+</main>
+<script>
+let items = [
+  { text: 'Try out ' + "Cursor trail art", done: false },
+  { text: 'Customize this in Santa\'s Forge chat', done: false }
+];
+const list = document.getElementById('list');
+function render(){
+  list.innerHTML='';
+  items.forEach((it,i)=>{
+    const li=document.createElement('li');
+    if(it.done) li.className='done';
+    const left=document.createElement('label');
+    left.style.cssText='display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;';
+    const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=it.done;
+    cb.onchange=()=>{ items[i].done=cb.checked; render(); };
+    const sp=document.createElement('span'); sp.textContent=it.text;
+    left.append(cb,sp);
+    const del=document.createElement('button'); del.type='button'; del.className='del'; del.textContent='Remove';
+    del.onclick=()=>{ items.splice(i,1); render(); };
+    li.append(left,del); list.appendChild(li);
+  });
+}
+document.getElementById('f').onsubmit=(e)=>{ e.preventDefault(); const v=document.getElementById('in').value.trim(); if(!v) return; items.unshift({text:v,done:false}); document.getElementById('in').value=''; render(); };
+render();
+</script>
+</body>
+</html>
